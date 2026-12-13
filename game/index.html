@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENJA TIDE — 12 species, 4 spots, one dusk ledger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sea" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div id="brand">
+      <h1>SENJA&nbsp;TIDE</h1>
+      <p>12 species · 4 spots · 4 phases · read tension</p>
+    </div>
+    <div class="stat" id="stat-coins"><span class="stat-label">COINS</span><strong id="coins">0</strong></div>
+    <div class="stat" id="stat-catches"><span class="stat-label">CAUGHT</span><strong id="catch-count">0</strong></div>
+    <div class="stat" id="stat-worth"><span class="stat-label">DAY'S WORTH</span><strong id="day-worth">0</strong></div>
+    <div class="stat wide" id="stat-when"><span class="stat-label" id="phase-name">Dusk 18:20</span><strong id="weather-name">Sea breeze</strong></div>
+    <div class="stat wide" id="stat-quest"><span class="stat-label">QUEST</span><strong id="quest-text">Land 3 fish</strong></div>
+  </header>
+
+  <nav id="spots" aria-label="Fishing spots"></nav>
+
+  <section id="log-panel" class="panel">
+    <h2>CATCH LOG <span id="log-total"></span></h2>
+    <ol id="log-rows"></ol>
+    <p id="log-foot">Nothing landed yet — the ledger is hungry.</p>
+  </section>
+
+  <section id="shop-panel" class="panel">
+    <h2>TACKLE SHOP <span>gear = cast</span></h2>
+    <div id="shop-rows"></div>
+    <h3>BAIT <span>Q / E to swap</span></h3>
+    <div id="bait-rows"></div>
+  </section>
+
+  <section id="fight-bar">
+    <div id="prompt">Hold SPACE or mouse to charge the cast</div>
+    <div id="tension-wrap">
+      <span id="tension-label">LINE TENSION</span>
+      <div id="tension-track">
+        <div id="tension-safe"></div>
+        <div id="tension-fill"></div>
+        <div id="tension-needle"></div>
+      </div>
+      <span id="tension-read">0 kg</span>
+    </div>
+    <div id="controls-hint">SPACE / mouse hold-release: cast · hook · reel &nbsp;|&nbsp; 1–4 spots &nbsp;|&nbsp; Q/E bait &nbsp;|&nbsp; B shop &nbsp;|&nbsp; L log &nbsp;|&nbsp; M sound</div>
+  </section>
+
+  <div id="catch-banner" hidden>
+    <p id="banner-kicker">LANDED!</p>
+    <h2 id="banner-name">Kakap Merah</h2>
+    <p id="banner-detail">2.4 kg · +44 coins · catch #1 counted</p>
+  </div>
+
+  <div id="bite-mark" hidden>!</div>
+</main>
+<script type="module" src="js/game-loop.js"></script>
+</body>
+</html>
